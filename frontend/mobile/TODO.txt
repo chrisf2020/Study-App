@@ -1,0 +1,69 @@
+login:
+    form
+        username/password header
+            bigger
+            bolder
+            better visability
+        username/password input
+            onfocus
+            gray out when not in foucs
+        forgot password
+            button, need to go to different view
+    button
+        button images
+            login/create acount images
+        create account button
+            needs to look like a button
+        style
+            on focus 
+
+create accoubt:
+    same as above
+    back to login needs to be fixed
+
+studygroups:
+    fix icon
+    preference buttons
+        pill form
+        actually be able to change
+    find a group button
+        on focus
+
+projects:
+    be able to click on a projects
+    create project button on focus
+    create project button image
+    project icon
+    
+discussions:
+    remove firt weird example
+    ... button actually do something
+    fix post to respond,
+    have that actually do something,
+    on focus
+    search bar
+
+messages:
+    fix search bar
+    fix options for messaging
+    no need for picture
+    font bigger
+    fix the A 
+
+bottom bar:
+    fix icons
+    bold icons
+
+top bar:
+    have profile picture be clickable
+        go to profile
+    settings:
+        fix icons
+        profile go to profile
+        add more basic settings
+        more on focus
+
+overall:
+    fix icons
+    on focus
+    more buttons
