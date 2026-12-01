@@ -1,0 +1,63 @@
+projects:
+    be able to click on a projects
+    create project button on focus
+    create project button image
+    project icon
+    
+discussions:
+    remove firt weird example
+    ... button actually do something
+    fix post to respond,
+    have that actually do something,
+    on focus
+    search bar
+
+messages:
+    fix search bar
+    fix options for messaging
+    no need for picture
+    font bigger
+    fix the A 
+
+bottom bar:
+    fix icons
+    bold icons
+
+top bar:
+    have profile picture be clickable
+        go to profile
+    settings:
+        fix icons
+        profile go to profile
+        add more basic settings
+        more on focus
+
+overall:
+    fix icons
+    on focus
+    more buttons
+
+    (Forms.js)
+        change buttons to pressable
+            change wrapper ActionButton to using pressable instead of text
+
+        field wrapper
+            label + input
+
+
+
+Round 2:
+    overal:
+        font
+    login:
+        font sizing,
+        create account image?
+        forgot password
+    create account:
+        font sizing
+
+    merge styling:
+        login
+        create account
+        studyGroups
+    rewrite card
