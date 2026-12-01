@@ -1,13 +1,15 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { ActionButton, Card } from '../components/UI';
+import { Card } from '../components/UI';
+import { ActionButton  } from '../components/Fields';
 import { colors, spacing } from '../theme';
+import Feather from '@expo/vector-icons/Feather';
 
 // Static example projects used to demonstrate the card layout.
 const projects = [
-  { title: 'Interview Project', subtitle: 'Looking for Student Workers' },
-  { title: 'Short Film', subtitle: 'Actors Needed!' },
-  { title: 'Photography Shoot', subtitle: 'Looking for Models' },
-  { title: 'Coding Project', subtitle: 'Needs Survey Respondents' },
+  { title: 'Interview Project', subtitle: 'Looking for Student Workers', description:'',avatar:'IP' },
+  { title: 'Short Film', subtitle: 'Actors Needed!', description:'',avatar:'SH' },
+  { title: 'Photography Shoot', subtitle: 'Looking for Models', description:'',avatar:'PS' },
+  { title: 'Coding Project', subtitle: 'Needs Survey Respondents', description:'',avatar:'CP' },
 ];
 
 // Decorative, non-interactive hexagon pattern positioned within a project card.
@@ -26,11 +28,12 @@ export default function ProjectsScreen() {
   return (
     <View style={styles.page}>
       {/* Each card pairs an initials badge and project copy with decoration. */}
+      
       <View style={styles.projectList}>
         {projects.map((project) => (
           <Card key={project.title} style={styles.projectCard}>
             <View style={styles.projectAvatar}>
-              <Text style={styles.avatarText}>A</Text>
+              <Text style={styles.avatarText}>{project.avatar}</Text>
             </View>
             <View style={styles.projectCopy}>
               <Text style={styles.projectTitle}>{project.title}</Text>
@@ -40,11 +43,27 @@ export default function ProjectsScreen() {
           </Card>
         ))}
       </View>
+
+
+
       {/* Project creation is not connected to a form or backend yet. */}
-      <ActionButton label="⊕  Create a Project" onPress={() => {}} style={styles.createButton} />
+      <ActionButton label= "Create a Project" icon = {<Feather name="plus-circle" size={18} color="black" />} onPress={() => {}} style={styles.createButton} />
     </View>
   );
 }
+
+// TODO:
+//  DROP DOWN FOR PROJECTS
+//  FIX CREATE PROJECT BUTTON
+//  INQUIRY INTO PROJECT ETC..
+
+
+
+
+
+
+
+
 
 // Cards use a warm yellow surface and clip the positioned honeycomb panel at
 // their right edge; the create action is centered beneath the list.

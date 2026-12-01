@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { ActionButton } from '../components/UI';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActionButton, Field  } from '../components/Fields';
 import { colors, spacing } from '../theme';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 // Field metadata drives the form labels, placeholders, and password masking.
 const fields = [
@@ -12,7 +13,6 @@ const fields = [
 ];
 
 // Demo sign-up form. Input values are stored locally; validation and persistence
-// are intentionally not connected yet, so the parent owns the submit transition.
 export default function AccountCreationScreen({ onBackToLogin, onCreateAccount }) {
   const [values, setValues] = useState({
     username: '',
@@ -25,29 +25,24 @@ export default function AccountCreationScreen({ onBackToLogin, onCreateAccount }
     // Scrollable centered page avoids clipping the form on short screens.
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.form}>
-        <Text style={styles.title}>Sign Up for Hive Up</Text>
+        <Text style={styles.title}>Sign Up for Hive Up
+          <MaterialCommunityIcons name="bee" size={24} color={colors.ink} />
+        </Text>
         {/* Generate each labeled input from the field configuration above. */}
         {fields.map((field) => (
-          <View key={field.key}>
-            <Text style={styles.label}>{field.label}</Text>
-            <TextInput
+          <Field label = {field.label} placeholder = {field.placeholder} 
+              key={field.key}
               autoCapitalize="none"
               onChangeText={(value) =>
-                setValues((current) => ({ ...current, [field.key]: value }))
+              setValues((current) => ({ ...current, [field.key]: value }))
               }
-              placeholder={field.placeholder}
-              placeholderTextColor="#A29573"
               secureTextEntry={field.secure}
-              style={styles.input}
               value={values[field.key]}
-            />
-          </View>
+          />
         ))}
         {/* Submit and back actions delegate navigation to the parent app. */}
-        <ActionButton label="☻  Create an Account" onPress={onCreateAccount} style={styles.button} />
-        <Text accessibilityRole="button" onPress={onBackToLogin} style={styles.back}>
-          Back to login
-        </Text>
+        <ActionButton label="Create an Account" onPress={onCreateAccount} style={styles.button} />
+        <ActionButton label="Back to Login" onPress={onBackToLogin} style={styles.button} />
       </View>
     </ScrollView>
   );
@@ -74,24 +69,6 @@ const styles = StyleSheet.create({
     marginBottom: 25,
     textAlign: 'center',
   },
-  label: {
-    color: '#776A4A',
-    fontSize: 10,
-    marginBottom: 3,
-    marginLeft: 2,
-  },
-  input: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E8D9A8',
-    borderRadius: 3,
-    borderWidth: 1,
-    color: colors.ink,
-    fontSize: 13,
-    marginBottom: 8,
-    minHeight: 40,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-  },
   button: {
     alignSelf: 'flex-end',
     borderRadius: 18,
@@ -99,12 +76,5 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     paddingHorizontal: 14,
     paddingVertical: 8,
-  },
-  back: {
-    color: '#2476A5',
-    fontSize: 11,
-    marginTop: spacing.md,
-    textAlign: 'center',
-    textDecorationLine: 'underline',
   },
 });

@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { ActionButton } from '../components/UI';
+import { ActionButton, Field  } from '../components/Fields';
 import { colors, spacing } from '../theme';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+
 
 // Sign-in form for the demo. Credentials stay in local state and are not sent
 // to an authentication service; callbacks let App.js control the next screen.
@@ -13,34 +16,25 @@ export default function LoginScreen({ onLogin, onCreateAccount }) {
     // Scrollable form remains usable when the on-screen keyboard reduces space.
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.form}>
-        <Text style={styles.title}>Login to Hive Up</Text>
+        <Text style={styles.title}>Login to Hive Up
+          <MaterialCommunityIcons name="bee" size={24} color={colors.ink} />
+        </Text>
+        
         {/* Controlled inputs reflect local state; password text is masked. */}
-        <Text style={styles.label}>Username</Text>
-        <TextInput
-          autoCapitalize="none"
-          onChangeText={setUsername}
-          placeholder="Enter your username"
-          placeholderTextColor="#A29573"
-          style={styles.input}
-          value={username}
-        />
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          onChangeText={setPassword}
-          placeholder="Enter your password"
-          placeholderTextColor="#A29573"
-          secureTextEntry
-          style={styles.input}
-          value={password}
-        />
-        {/* Recovery is currently a label; the two buttons call parent navigation callbacks. */}
-        <Text accessibilityRole="button" style={styles.forgot}>Forgot Password?</Text>
-        <ActionButton label="☻  Login" onPress={onLogin} style={styles.loginButton} />
-        <ActionButton
-          label="☻  Create an Account"
+
+        <Field label = "Username" placeholder="Enter your username" 
+              onChangeText={setUsername} autoCapitalize="none" value={username}/>
+        <Field label = "Password" placeholder="Enter your password" onChangeText={setPassword} 
+                autoCapitalize="none" value={password} secureTextEntry/>
+
+        {/* TEMPORARLY GOES TO LOGIN INSTEAD OF RECOVERY */}
+        <Text accessibilityRole="link" onPress={onLogin} style={styles.forgot}>Forgot Password?</Text>
+        <ActionButton label="Login" onPress={onLogin} style={styles.button} 
+            icon = {<AntDesign name="smile" size={18} color="black" />} />
+        <ActionButton 
+          label="Create an Account"
           onPress={onCreateAccount}
-          secondary
-          style={styles.createButton}
+          style={styles.button}
         />
       </View>
     </ScrollView>
@@ -63,29 +57,11 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   title: {
-    color: '#17140D',
+    color: colors.ink,
     fontSize: 20,
     fontWeight: '500',
     marginBottom: 29,
     textAlign: 'center',
-  },
-  label: {
-    color: '#776A4A',
-    fontSize: 10,
-    marginBottom: 3,
-    marginLeft: 2,
-  },
-  input: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E8D9A8',
-    borderRadius: 3,
-    borderWidth: 1,
-    color: colors.ink,
-    fontSize: 14,
-    marginBottom: 8,
-    minHeight: 40,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
   },
   forgot: {
     color: '#2476A5',
@@ -94,18 +70,11 @@ const styles = StyleSheet.create({
     marginLeft: 2,
     textDecorationLine: 'underline',
   },
-  loginButton: {
+  button: {
     alignSelf: 'flex-end',
     borderRadius: 18,
     fontSize: 10,
     marginBottom: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  createButton: {
-    alignSelf: 'flex-end',
-    borderRadius: 18,
-    fontSize: 10,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
