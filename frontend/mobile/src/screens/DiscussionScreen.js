@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -27,10 +27,20 @@ const posts = [
 ];
 
 // Discussion feed with a selected sort-control appearance and sample post cards.
-export default function DiscussionScreen() {
+export default function DiscussionScreen({setAction}) {
   const [sort, setSort] = useState('Most Recent');
   const [query, setQuery] = useState('');
   const [likedIds, setLikedIds] = useState([]);
+  const [composing, setComposing] = useState(false);
+
+  useEffect(()=>{
+    setAction({
+      label: 'Post',
+      icon: 'edit-2',
+      onPress:()=> setComposing(true),
+    });
+    return () => setAction(null);
+  },[setAction]);
   
   const toggleLike = (id) => {
     setLikedIds((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
@@ -125,17 +135,7 @@ export default function DiscussionScreen() {
           </View>
         </Card>
       )})}
-      <ActionButton
-        label="Post"
-        icon={<Feather name="edit-2" size={16} color="black" />}
-        onPress={() => {}}
-        style={[shared.button, { alignSelf: 'center', marginTop: spacing.lg, paddingVertical: 15 }]}
-      />
     </View>
-
-
-
-
     </View>
   );
 }

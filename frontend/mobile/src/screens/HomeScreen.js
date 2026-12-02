@@ -2,7 +2,7 @@ import { StyleSheet,Pressable, Text, View } from 'react-native';
 import { Card } from '../components/UI';
 import { ActionButton, Pill  } from '../components/Fields';
 import { colors, spacing ,fonts,shared,fontSizes,radii} from '../theme';
-import {useState}from 'react';
+import {useState,useEffect }from 'react';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 
 // Study preference rows shown on the home screen; icons and labels are static data.
@@ -17,9 +17,18 @@ const preferences = [
 
 // Main landing screen: summarizes study preferences and offers a placeholder
 // group-search action.
-export default function HomeScreen() {
+export default function HomeScreen({setAction}) {
   const [expanded, setExpanded]=useState(null);
   const [selected,setSelected]=useState({});
+  const [finding, setFinding] = useState(false);
+  useEffect(()=>{
+    setAction({
+      label: 'Find Group',
+      icon: 'edit-2',
+      onPress:()=> setFinding(true),
+    });
+    return () => setAction(null);
+  },[setAction]);
   return (
     <View style={shared.page}>
       <Text style={shared.heading}>Your Study Preferences:</Text>
@@ -58,8 +67,6 @@ export default function HomeScreen() {
           </View>
         );})}
       </Card>
-      <ActionButton label="Find a Group" onPress={() => {}} style={[shared.button, { alignSelf: 'center', marginTop: 26 }]} 
-          icon = {<FontAwesome5 name="search" size={18} color="black" />} />
     </View>
   );
 }

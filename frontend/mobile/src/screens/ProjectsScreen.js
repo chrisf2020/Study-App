@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect  } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '../components/UI';
 import { ActionButton,Pill  } from '../components/Fields';
@@ -34,7 +34,17 @@ function Honeycomb() {
 }
 
 // Project list and a placeholder action for creating a project.
-export default function ProjectsScreen() {
+export default function ProjectsScreen({setAction}) {
+  const [create, setCreate] = useState(false);
+  useEffect(()=>{
+    setAction({
+      label: 'Create',
+      icon: 'plus-circle',
+      onPress:()=> setCreate(true),
+    });
+    return () => setAction(null);
+  },[setAction]); 
+  
   const [expandedId, setExpandedId] = useState(null);
   const toggleProject = (id) => {
     setExpandedId((current) => (current === id ? null : id));
@@ -89,7 +99,6 @@ export default function ProjectsScreen() {
           </Pressable>
         ))}
       </View>
-      <ActionButton label= "Create a Project" icon = {<Feather name="plus-circle" size={18} color="black" />} onPress={() => {}} style={[shared.button,{marginTop: 21, paddingVertical: 15}]} />
     </View>
   );
 }

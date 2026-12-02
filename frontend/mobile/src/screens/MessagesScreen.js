@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect  } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Card } from '../components/UI';
 import { colors, spacing } from '../theme';
@@ -11,11 +11,22 @@ const conversations = [
 ];
 
 // Search filters the sample contact names as the user types, case-insensitively.
-export default function MessagesScreen() {
+export default function MessagesScreen({setAction}) {
   const [search, setSearch] = useState('');
   const visibleConversations = conversations.filter((conversation) =>
     conversation.name.toLowerCase().includes(search.toLowerCase()),
   );
+  const [composing, setComposing] = useState(false);
+
+  useEffect(()=>{
+    setAction({
+      label: 'New Message',
+      icon: 'plus-circle',
+      onPress:()=> setComposing(true),
+    });
+    return () => setAction(null);
+  },[setAction]);
+  
 
   return (
     <View style={styles.page}>

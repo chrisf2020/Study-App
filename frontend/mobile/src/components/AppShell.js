@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, spacing,fonts } from '../theme';
+import Feather from '@expo/vector-icons/Feather';
+import { ActionButton } from './Fields';
 
 // Bottom navigation configuration. Each name must match a route key in App.js.
 const tabs = [
@@ -18,7 +20,7 @@ const menuItems = [
 ];
 
 // Shared signed-in frame: header, scrolling screen content, bottom tabs, and drawer.
-export default function AppShell({ activeScreen, onNavigate, onLogout, floatingAction, children }) {
+export default function AppShell({ activeScreen, onNavigate, onLogout, action, children }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Change the selected route and close the drawer after choosing a destination.
@@ -47,14 +49,26 @@ export default function AppShell({ activeScreen, onNavigate, onLogout, floatingA
           </View>
         </View>
 
+        <View style={styles.body}>
         {/* The current screen is scrollable between the fixed header and tab bar. */}
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
-          {children}
-        </ScrollView>
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={[styles.content, action && styles.contentWithAction]}
+            showsVerticalScrollIndicator={false}
+          >
+            {children}
+          </ScrollView>
+           {action ? (
+              <View pointerEvents="box-none" style={styles.fab}>
+                <ActionButton
+                  label={action.label}
+                  icon={<Feather name={action.icon} size={16} color="black" />}
+                  onPress={action.onPress}
+                  style={{ paddingVertical: 12 }}
+                />
+              </View>
+            ) : null}
+        </View>
         
         {/* Tabs map to routes and visually mark the currently active screen. */}
         <View style={styles.navigation}>
@@ -117,7 +131,7 @@ export default function AppShell({ activeScreen, onNavigate, onLogout, floatingA
           </View>
         ) : null}
       </View>
-    </View>
+      </View>
   );
 }
 
@@ -136,6 +150,19 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
     width: '100%',
+  },
+  body: {
+    flex: 1,
+  },
+  contentWithAction: {
+    paddingBottom: 90,
+  },
+  fab: {
+    bottom: spacing.md,
+    elevation: 4,
+    position: 'absolute',
+    right: spacing.md,
+    zIndex: 1,
   },
   topBar: {
     alignItems: 'center',
