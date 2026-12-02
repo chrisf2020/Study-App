@@ -1,8 +1,3 @@
-projects:
-    be able to click on a projects
-    create project button on focus
-    create project button image
-    project icon
     
 discussions:
     remove firt weird example
@@ -47,17 +42,5 @@ overall:
 
 
 Round 2:
-    overal:
-        font
-    login:
-        font sizing,
-        create account image?
-        forgot password
-    create account:
-        font sizing
-
-    merge styling:
-        login
-        create account
-        studyGroups
     rewrite card
+    fix project screen styling

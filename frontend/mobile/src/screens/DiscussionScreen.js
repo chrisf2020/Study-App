@@ -1,56 +1,94 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import Feather from '@expo/vector-icons/Feather';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Card } from '../components/UI';
-import { colors, spacing } from '../theme';
+import { ActionButton, Pill } from '../components/Fields';
+import { colors, spacing, shared, radii, fonts, fontSizes } from '../theme';
 
 // Local sample feed content. This screen does not fetch or persist posts yet.
 const posts = [
   {
-    title: 'Header',
-    subtitle: 'Subhead',
-    body: 'I am John Doe looking for a group to collab with me on our CPSC 354 project!',
+    id: '1',
+    title: 'Looking for a CPSC 354 group',
+    subtitle: 'John Doe · CPSC 354',
+    body: 'Looking for a group to collab with me on our CPSC 354 project!',
+    likes: 4,
+    comments: 2,
   },
   {
+    id: '2',
     title: 'Looking for study partners',
-    subtitle: 'Biology 101',
+    subtitle: 'Jane Smith · Biology 101',
     body: 'Anyone interested in reviewing this week’s notes together?',
+    likes: 7,
+    comments: 5,
   },
 ];
 
 // Discussion feed with a selected sort-control appearance and sample post cards.
 export default function DiscussionScreen() {
   const [sort, setSort] = useState('Most Recent');
+  const [query, setQuery] = useState('');
+  const [likedIds, setLikedIds] = useState([]);
+  
+  const toggleLike = (id) => {
+    setLikedIds((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+  };
+  const visiblePosts = posts.filter((post) =>
+    `${post.title} ${post.subtitle} ${post.body}`.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   return (
     <View style={styles.page}>
       {/* Reserved top action area currently shows a decorative search mark. */}
-      <View style={styles.topActions}>
-        <Text style={styles.searchIcon}>⌕</Text>
+      <View style={styles.searchBox}>
+        <Feather name="search" size={18} color={colors.muted} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Search discussions"
+          placeholderTextColor={colors.muted}
+          style={styles.searchInput}
+        />
       </View>
+
+
+
+
       {/* Selecting an option updates its visual state; it does not reorder posts. */}
       <View style={styles.sortRow}>
         {['Most Recent', 'Most Relevant'].map((option) => (
-          <Pressable
-            accessibilityRole="button"
+          <Pill
             key={option}
+            label={option}
+            selected ={sort===option}
             onPress={() => setSort(option)}
-            style={[styles.sortButton, sort === option ? styles.sortButtonSelected : null]}
-          >
-            <Text style={styles.sortText}>{option}</Text>
-          </Pressable>
+            style={{ alignSelf: 'flex-start' }}
+            // style={[styles.sortButton, sort === option ? styles.sortButtonSelected : null]}
+          />
         ))}
       </View>
+
+
+
+
+
       {/* Each sample post shares one card layout; the first has a visual placeholder. */}
-      {posts.map((post, index) => (
-        <Card key={post.title} style={styles.post}>
+      <View style = {styles.postList}>
+
+      {visiblePosts.map((post, index) => {
+        const liked = likedIds.includes(post.id);
+        return (
+        <Card key={post.id} style={styles.post}>
           <View style={styles.postHeading}>
-            <View>
+            <View style={styles.postCopy}>
               <Text style={styles.postTitle}>{post.title}</Text>
               <Text style={styles.postSubtitle}>{post.subtitle}</Text>
             </View>
-            <Text style={styles.more}>⋮</Text>
+            <Feather name="more-vertical" size={18} color={colors.inkMuted} />
           </View>
-          {index === 0 ? (
+          {post.hasImage && (
             <View style={styles.imagePlaceholder}>
               <Text style={styles.imageShape}>⬟</Text>
               <View style={styles.imageShapes}>
@@ -58,15 +96,46 @@ export default function DiscussionScreen() {
                 <Text style={styles.imageShape}>◆</Text>
               </View>
             </View>
-          ) : null}
-          <Text style={styles.label}>Title</Text>
-          <Text style={styles.description}>{post.title}</Text>
-          <Text style={styles.label}>Description</Text>
+          )}
+
           <Text style={styles.body}>{post.body}</Text>
-          {/* Placeholder action for the future post interaction. */}
-          <Text accessibilityRole="button" onPress={() => {}} style={styles.postLink}>Post</Text>
+          <View style = {styles.actions}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{selected:liked}}
+              onPress={() => toggleLike(post.id)}
+              style={styles.actionItem}
+            >
+              <Ionicons
+                name={liked ? 'heart' : 'heart-outline'}
+                size={18}
+                color={colors.ink}
+              />
+              <Text style={styles.actionText}>{post.likes + (liked ? 1 : 0)}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {}}
+              style={styles.actionItem}
+            >
+              <Feather name="message-circle" size={16} color={colors.ink} />
+              <Text style={styles.actionText}>{post.comments}</Text>
+            </Pressable>
+            
+          </View>
         </Card>
-      ))}
+      )})}
+      <ActionButton
+        label="Post"
+        icon={<Feather name="edit-2" size={16} color="black" />}
+        onPress={() => {}}
+        style={[shared.button, { alignSelf: 'center', marginTop: spacing.lg, paddingVertical: 15 }]}
+      />
+    </View>
+
+
+
+
     </View>
   );
 }
@@ -177,5 +246,83 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     margin: spacing.md,
+  },
+  searchBox: {
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
+    flexDirection: 'row',
+    gap: spacing.xs,
+    marginBottom: spacing.sm,
+    paddingHorizontal: spacing.sm,
+  },
+  searchInput: {
+    color: colors.ink,
+    flex: 1,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.body,
+    minHeight: 40,
+    outlineStyle: 'none',
+  },
+  postList: {
+    gap: spacing.md,
+    marginTop: spacing.md,
+  },
+  post: {
+    backgroundColor: colors.primaryLight,
+    borderColor: colors.border,
+    borderRadius: radii.sm,
+    gap: spacing.xs,
+    padding: spacing.md,
+  },
+  postHeading: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  postCopy: {
+    flex: 1,
+  },
+  postTitle: {
+    color: colors.ink,
+    fontFamily: fonts.bold,
+    fontSize: fontSizes.body,
+  },
+  postSubtitle: {
+    color: colors.inkMuted,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.caption,
+    marginTop: 2,
+  },
+  imagePlaceholder: {
+    backgroundColor: colors.primary,
+    borderRadius: radii.sm,
+    height: 150,
+  },
+  body: {
+    color: colors.ink,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+    lineHeight: 18,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    marginTop: spacing.xs,
+  },
+  actionItem: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 6,
+  },
+  actionText: {
+    color: colors.ink,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.small,
+  },
+  sortRow: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    gap: spacing.xs,
   },
 });

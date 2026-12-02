@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../theme';
+import { colors, spacing,fonts } from '../theme';
 
 // Bottom navigation configuration. Each name must match a route key in App.js.
 const tabs = [
@@ -18,7 +18,7 @@ const menuItems = [
 ];
 
 // Shared signed-in frame: header, scrolling screen content, bottom tabs, and drawer.
-export default function AppShell({ activeScreen, onNavigate, onLogout, children }) {
+export default function AppShell({ activeScreen, onNavigate, onLogout, floatingAction, children }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Change the selected route and close the drawer after choosing a destination.
@@ -55,7 +55,7 @@ export default function AppShell({ activeScreen, onNavigate, onLogout, children 
         >
           {children}
         </ScrollView>
-
+        
         {/* Tabs map to routes and visually mark the currently active screen. */}
         <View style={styles.navigation}>
           {tabs.map((tab) => {
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   brandName: {
     color: colors.ink,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily:fonts.bold,
   },
   bee: {
     fontSize: 14,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   profileBadgeText: {
     color: '#755B84',
     fontSize: 9,
-    fontWeight: '800',
+    fontFamily:fonts.bold,
   },
   scroll: {
     flex: 1,
@@ -211,17 +211,18 @@ const styles = StyleSheet.create({
   navMark: {
     color: colors.ink,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily:fonts.bold,
   },
   navLabel: {
     color: '#67552A',
     fontSize: 8,
+    fontFamily:fonts.regular,
     marginTop: 2,
     textAlign: 'center',
   },
   navTextSelected: {
     color: colors.ink,
-    fontWeight: '800',
+    fontFamily:fonts.bold,
   },
   drawerLayer: {
     ...StyleSheet.absoluteFillObject,
@@ -245,7 +246,7 @@ const styles = StyleSheet.create({
   drawerGreeting: {
     color: colors.ink,
     fontSize: 16,
-    fontWeight: '800',
+    fontFamily:fonts.bold,
     marginBottom: spacing.sm,
   },
   drawerItem: {
@@ -256,12 +257,14 @@ const styles = StyleSheet.create({
   drawerMark: {
     color: colors.ink,
     fontSize: 16,
+    fontFamily:fonts.regular,
     textAlign: 'center',
     width: 26,
   },
   drawerLabel: {
     color: colors.ink,
     fontSize: 12,
+    fontFamily:fonts.regular,
     marginLeft: 5,
   },
   logoutItem: {

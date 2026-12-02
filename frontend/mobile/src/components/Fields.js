@@ -1,5 +1,5 @@
 import {  StyleSheet, Pressable, Text , TextInput} from 'react-native';
-import { colors, spacing } from '../theme';
+import { colors, spacing,fonts  } from '../theme';
 import { useState } from 'react';
 
 export function Field({label, ...props}){
@@ -43,7 +43,7 @@ export function ActionButton({label,icon,onPress,secondary=false,
     );
 }
 
-export function Pill({label, selected = false, onPress, icon, ...props}){
+export function Pill({label, selected = false, onPress, icon,style, ...props}){
   return(
         <Pressable
             accessibilityRole = "button"
@@ -53,6 +53,7 @@ export function Pill({label, selected = false, onPress, icon, ...props}){
                 styles.pill,
                 selected && styles.pillSelected,
                 pressed && styles.pressed,
+                style,
             ]}
             {...props}
         >
@@ -64,20 +65,12 @@ export function Pill({label, selected = false, onPress, icon, ...props}){
 }
 
 
-
-
-
-
-
-
-
-
-
 //STYLES
 const styles = StyleSheet.create({
   // Field
     fieldLabel: {
       color: colors.inkMuted,
+      fontFamily: fonts.regular,
       fontSize: 12,
       marginBottom: 3,
       marginLeft: 2,
@@ -85,6 +78,7 @@ const styles = StyleSheet.create({
     input: {
       backgroundColor: colors.background,
       color: colors.inkMuted,
+      fontFamily: fonts.regular,
       fontSize: 14,
       marginBottom: 10,
       minHeight: 40,
@@ -118,7 +112,7 @@ const styles = StyleSheet.create({
     buttonLabel: {
       color: colors.ink,
       fontSize: 14,
-      fontWeight: '700',
+      fontFamily: fonts.bold,
     },
     secondaryLabel: {
       color: colors.ink, // change if the secondary text should differ
@@ -137,9 +131,10 @@ const styles = StyleSheet.create({
     },
     pillLabel: {
       color: colors.ink,
+      fontFamily: fonts.regular,
       fontSize: 13,
     },
     pillLabelSelected: {
-      fontWeight: '700', // or your bold fontFamily
+     fontFamily: fonts.bold,
     },
 });

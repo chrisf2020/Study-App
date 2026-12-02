@@ -1,7 +1,7 @@
 import { StyleSheet,Pressable, Text, View } from 'react-native';
 import { Card } from '../components/UI';
 import { ActionButton, Pill  } from '../components/Fields';
-import { colors, spacing } from '../theme';
+import { colors, spacing ,fonts,shared,fontSizes,radii} from '../theme';
 import {useState}from 'react';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 
@@ -21,8 +21,8 @@ export default function HomeScreen() {
   const [expanded, setExpanded]=useState(null);
   const [selected,setSelected]=useState({});
   return (
-    <View style={styles.page}>
-      <Text style={styles.heading}>Your Study Preferences:</Text>
+    <View style={shared.page}>
+      <Text style={shared.heading}>Your Study Preferences:</Text>
       {/* A reusable card contains one aligned icon, label, and edit affordance per preference. */}
       <Card style={styles.preferences}>
         {preferences.map((preference) => {
@@ -42,7 +42,7 @@ export default function HomeScreen() {
 
             </Pressable>
             {isOpen && (
-              <View style = {styles.pillRow}>
+              <View style = {shared.pillRow}>
                 {preference.options.map((option)=>(
                   <Pill
                     key = {option}
@@ -58,27 +58,18 @@ export default function HomeScreen() {
           </View>
         );})}
       </Card>
-      <ActionButton label="Find a Group" onPress={() => {}} style={styles.findButton} icon = {<FontAwesome5 name="search" size={18} color="black" />} />
+      <ActionButton label="Find a Group" onPress={() => {}} style={[shared.button, { alignSelf: 'center', marginTop: 26 }]} 
+          icon = {<FontAwesome5 name="search" size={18} color="black" />} />
     </View>
   );
 }
 
 // Page and row styles keep the preference list compact
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-  },
-  heading: {
-    color: colors.ink,
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: spacing.md,
-    marginTop: spacing.sm,
-  },
   preferences: {
     backgroundColor: '#FFFDF7',
     borderColor: 'transparent',
-    borderRadius: 12,
+    borderRadius: radii.md,
     paddingHorizontal: spacing.sm,
     paddingVertical: 5,
   },
@@ -89,41 +80,27 @@ const styles = StyleSheet.create({
   },
   preferenceIcon: {
     color: '#4C473D',
-    fontSize: 14,
+    fontSize: fontSizes.body,
     textAlign: 'center',
     width: 30,
   },
   preferenceLabel: {
     color: colors.ink,
     flex: 1,
-    fontSize: 12,
+    fontSize: fontSizes.small,
+    fontFamily: fonts.regular,
   },
   editLabel: {
     color: '#504B43',
-    fontSize: 9,
+    fontSize: fontSizes.caption,
+    fontFamily: fonts.regular,
   },
   chevron: {
     color: '#504B43',
-    fontSize: 16,
+    fontSize: fontSizes.heading,
     marginLeft: 8,
   },
-  findButton: {
-    alignSelf: 'center',
-    borderRadius: 10,
-    fontSize: 15,
-    marginTop: 26,
-    minWidth: 195,
-    paddingVertical: 16,
+  chevronOpen: {
+    transform: [{ rotate: '90deg' }],
   },
-
-  pillRow: {
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-  gap: 8,
-  paddingBottom: spacing.md,
-  paddingHorizontal: spacing.md,
-},
-chevronOpen: {
-  transform: [{ rotate: '90deg' }],
-},
 });
