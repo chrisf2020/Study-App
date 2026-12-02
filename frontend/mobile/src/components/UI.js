@@ -111,7 +111,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   card: {
-    backgroundColor: colors.surface,
     borderColor: colors.border,
     borderRadius: 13,
     borderWidth: 1,

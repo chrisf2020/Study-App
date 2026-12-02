@@ -1,11 +1,10 @@
 import { StyleSheet,Pressable, Text, View } from 'react-native';
 import { Card } from '../components/UI';
-import { ActionButton, Pill  } from '../components/Fields';
+import {Pill  } from '../components/Fields';
 import { colors, spacing ,fonts,shared,fontSizes,radii} from '../theme';
 import {useState,useEffect }from 'react';
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 
-// Study preference rows shown on the home screen; icons and labels are static data.
+//Static values
 const preferences = [
   { icon: '▦', label: 'Schedule',options:['Morning','AfterNoon', 'Night', "Doesn't Matter"] },
   { icon: '⌖', label: 'Location' ,options:['On Campus','Off Campus', 'Online', "Doesn't Matter"]},
@@ -15,12 +14,12 @@ const preferences = [
   { icon: '✿', label: 'Skills',options:['Code','Art', "Doesn't Matter"] },
 ];
 
-// Main landing screen: summarizes study preferences and offers a placeholder
-// group-search action.
+
 export default function HomeScreen({setAction}) {
   const [expanded, setExpanded]=useState(null);
   const [selected,setSelected]=useState({});
   const [finding, setFinding] = useState(false);
+  //effect for when button is clicked
   useEffect(()=>{
     setAction({
       label: 'Find Group',
@@ -32,9 +31,8 @@ export default function HomeScreen({setAction}) {
   return (
     <View style={shared.page}>
       <Text style={shared.heading}>Your Study Preferences:</Text>
-      {/* A reusable card contains one aligned icon, label, and edit affordance per preference. */}
       <Card style={styles.preferences}>
-        {preferences.map((preference) => {
+        {preferences.map((preference) => { // Preference Line
           const isOpen = expanded === preference.label;
           return (
           <View key={preference.label}>
@@ -48,7 +46,6 @@ export default function HomeScreen({setAction}) {
               <Text style={styles.preferenceLabel}>{preference.label}</Text>
               <Text style={styles.editLabel}>View/Edit</Text>
               <Text style={styles.chevron}>›</Text>
-
             </Pressable>
             {isOpen && (
               <View style = {shared.pillRow}>
@@ -74,7 +71,7 @@ export default function HomeScreen({setAction}) {
 // Page and row styles keep the preference list compact
 const styles = StyleSheet.create({
   preferences: {
-    backgroundColor: '#FFFDF7',
+    backgroundColor: colors.background,
     borderColor: 'transparent',
     borderRadius: radii.md,
     paddingHorizontal: spacing.sm,
@@ -86,7 +83,7 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   preferenceIcon: {
-    color: '#4C473D',
+    color: colors.muted,
     fontSize: fontSizes.body,
     textAlign: 'center',
     width: 30,
@@ -98,12 +95,12 @@ const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   },
   editLabel: {
-    color: '#504B43',
+    color: colors.inkMuted,
     fontSize: fontSizes.caption,
     fontFamily: fonts.regular,
   },
   chevron: {
-    color: '#504B43',
+    color: colors.inkMuted,
     fontSize: fontSizes.heading,
     marginLeft: 8,
   },

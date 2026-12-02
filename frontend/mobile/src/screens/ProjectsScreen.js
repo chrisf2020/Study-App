@@ -1,7 +1,7 @@
 import { useState,useEffect  } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '../components/UI';
-import { ActionButton,Pill  } from '../components/Fields';
+import { ActionButton,Pill,Search  } from '../components/Fields';
 import { colors, spacing,shared,radii,fonts,fontSizes } from '../theme';
 import Feather from '@expo/vector-icons/Feather';
 
@@ -35,6 +35,7 @@ function Honeycomb() {
 
 // Project list and a placeholder action for creating a project.
 export default function ProjectsScreen({setAction}) {
+  const [query, setQuery] = useState('');
   const [create, setCreate] = useState(false);
   useEffect(()=>{
     setAction({
@@ -51,6 +52,7 @@ export default function ProjectsScreen({setAction}) {
   };
   return (
     <View style={shared.page}>
+      <Search value = {query} onChangeText={setQuery} placeholder = "Search projects"/>
       <View style={styles.projectList}>
         {projects.map((project) => (
           <Pressable

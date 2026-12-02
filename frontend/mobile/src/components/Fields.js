@@ -1,7 +1,7 @@
-import {  StyleSheet, Pressable, Text , TextInput} from 'react-native';
-import { colors, spacing,fonts  } from '../theme';
+import {  StyleSheet, Pressable, Text , TextInput, View} from 'react-native';
+import { colors, spacing,fonts,shared,radii,fontSizes  } from '../theme';
 import { useState } from 'react';
-
+import Feather from '@expo/vector-icons/Feather';
 export function Field({label, ...props}){
     const [focused, setFocused] = useState(false);
     return(
@@ -62,6 +62,21 @@ export function Pill({label, selected = false, onPress, icon,style, ...props}){
         </Pressable>
 
     );
+}
+
+
+export function Search({value, onChangeText, placeholder, ...props}){
+  return(<View style={styles.searchBox}>
+    <Feather name="search" size={18} color={colors.muted} />
+    <TextInput
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      placeholderTextColor={colors.muted}
+      style={styles.searchInput}
+      {...props}
+    />
+  </View>)
 }
 
 
@@ -136,5 +151,23 @@ const styles = StyleSheet.create({
     },
     pillLabelSelected: {
      fontFamily: fonts.bold,
+    },
+    //SEARCH
+    searchBox: {
+      alignItems: 'center',
+      backgroundColor: colors.surface,
+      borderRadius: radii.md,
+      flexDirection: 'row',
+      gap: spacing.xs,
+      marginBottom: spacing.sm,
+      paddingHorizontal: spacing.sm,
+    },
+    searchInput: {
+      color: colors.ink,
+      flex: 1,
+      fontFamily: fonts.regular,
+      fontSize: fontSizes.body,
+      minHeight: 40,
+      outlineStyle: 'none',
     },
 });

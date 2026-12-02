@@ -18,8 +18,6 @@ export default function LoginScreen({ onLogin, onCreateAccount }) {
           <MaterialCommunityIcons name="bee" size={24} color={colors.ink} />
         </Text>
         
-        {/* Controlled inputs reflect local state; password text is masked. */}
-
         <Field label = "Username" placeholder="Enter your username" 
               onChangeText={setUsername} autoCapitalize="none" value={username}/>
         <Field label = "Password" placeholder="Enter your password" onChangeText={setPassword} 

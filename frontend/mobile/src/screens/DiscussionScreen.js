@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Card } from '../components/UI';
-import { ActionButton, Pill } from '../components/Fields';
+import { ActionButton, Pill,Search } from '../components/Fields';
 import { colors, spacing, shared, radii, fonts, fontSizes } from '../theme';
 
 // Local sample feed content. This screen does not fetch or persist posts yet.
@@ -32,7 +32,7 @@ export default function DiscussionScreen({setAction}) {
   const [query, setQuery] = useState('');
   const [likedIds, setLikedIds] = useState([]);
   const [composing, setComposing] = useState(false);
-
+  //for button in bottom right
   useEffect(()=>{
     setAction({
       label: 'Post',
@@ -51,22 +51,7 @@ export default function DiscussionScreen({setAction}) {
 
   return (
     <View style={styles.page}>
-      {/* Reserved top action area currently shows a decorative search mark. */}
-      <View style={styles.searchBox}>
-        <Feather name="search" size={18} color={colors.muted} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder="Search discussions"
-          placeholderTextColor={colors.muted}
-          style={styles.searchInput}
-        />
-      </View>
-
-
-
-
-      {/* Selecting an option updates its visual state; it does not reorder posts. */}
+      <Search value = {query} onChangeText={setQuery} placeholder = "Search discussions"/>
       <View style={styles.sortRow}>
         {['Most Recent', 'Most Relevant'].map((option) => (
           <Pill
@@ -75,19 +60,13 @@ export default function DiscussionScreen({setAction}) {
             selected ={sort===option}
             onPress={() => setSort(option)}
             style={{ alignSelf: 'flex-start' }}
-            // style={[styles.sortButton, sort === option ? styles.sortButtonSelected : null]}
           />
         ))}
       </View>
 
-
-
-
-
-      {/* Each sample post shares one card layout; the first has a visual placeholder. */}
       <View style = {styles.postList}>
 
-      {visiblePosts.map((post, index) => {
+      {visiblePosts.map((post) => {
         const liked = likedIds.includes(post.id);
         return (
         <Card key={post.id} style={styles.post}>
@@ -98,15 +77,10 @@ export default function DiscussionScreen({setAction}) {
             </View>
             <Feather name="more-vertical" size={18} color={colors.inkMuted} />
           </View>
-          {post.hasImage && (
-            <View style={styles.imagePlaceholder}>
-              <Text style={styles.imageShape}>⬟</Text>
-              <View style={styles.imageShapes}>
-                <Text style={styles.imageShape}>✿</Text>
-                <Text style={styles.imageShape}>◆</Text>
-              </View>
+          {/* {post.hasImage && (
+            <View style={styles.image}>
             </View>
-          )}
+          )} */}
 
           <Text style={styles.body}>{post.body}</Text>
           <View style = {styles.actions}>
@@ -150,10 +124,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     height: 25,
     justifyContent: 'center',
-  },
-  searchIcon: {
-    color: colors.ink,
-    fontSize: 20,
   },
   sortRow: {
     flexDirection: 'row',
@@ -200,25 +170,6 @@ const styles = StyleSheet.create({
     color: '#65542F',
     fontSize: 9,
     marginTop: 3,
-  },
-  more: {
-    color: '#7A4A00',
-    fontSize: 19,
-  },
-  imagePlaceholder: {
-    alignItems: 'center',
-    backgroundColor: '#F5AD00',
-    height: 150,
-    justifyContent: 'center',
-    marginTop: spacing.sm,
-  },
-  imageShape: {
-    color: '#FFD44E',
-    fontSize: 40,
-  },
-  imageShapes: {
-    flexDirection: 'row',
-    gap: 8,
   },
   label: {
     color: '#C77A00',

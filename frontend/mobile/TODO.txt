@@ -44,3 +44,11 @@ overall:
 Round 2:
     rewrite card
     fix project screen styling
+
+
+
+
+checked:
+    login
+    account creation
+    home
