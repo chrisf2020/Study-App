@@ -1,35 +1,39 @@
-import { useState } from 'react';
+import { useState,useEffect  } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Card } from '../components/UI';
-import { colors, spacing } from '../theme';
+import {Search  } from '../components/Fields';
+import { colors, spacing,fonts,fontSizes,radii,shared } from '../theme';
 
 // Local example contacts used by the message list; no chat view is wired yet.
 const conversations = [
-  { initials: 'A', name: 'John Doe' },
-  { initials: 'A', name: 'Jane Doe' },
-  { initials: 'M', name: 'Maya Rivera' },
+  { initials: 'JD', name: 'John Doe' },
+  { initials: 'JD', name: 'Jane Doe' },
+  { initials: 'MR', name: 'Maya Rivera' },
 ];
 
 // Search filters the sample contact names as the user types, case-insensitively.
-export default function MessagesScreen() {
+export default function MessagesScreen({setAction}) {
   const [search, setSearch] = useState('');
   const visibleConversations = conversations.filter((conversation) =>
     conversation.name.toLowerCase().includes(search.toLowerCase()),
   );
+  const [composing, setComposing] = useState(false);
+  const [query, setQuery] = useState('');
+
+  useEffect(()=>{
+    setAction({
+      label: 'New Message',
+      icon: 'plus-circle',
+      onPress:()=> setComposing(true),
+    });
+    return () => setAction(null);
+  },[setAction]);
+  
 
   return (
     <View style={styles.page}>
       {/* Controlled search field updates the filter; the mark is decorative. */}
-      <View style={styles.searchRow}>
-        <TextInput
-          onChangeText={setSearch}
-          placeholder="Search Names"
-          placeholderTextColor="#A29573"
-          style={styles.searchInput}
-          value={search}
-        />
-        <Text style={styles.searchIcon}>⌕</Text>
-      </View>
+       <Search value = {query} onChangeText={setQuery} placeholder = "Search messages"/>
       {/* Display matching contacts or a clear empty state inside one shared card. */}
       <Card style={styles.messageList}>
         {visibleConversations.map((conversation) => (
@@ -70,6 +74,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFE7A0',
     borderRadius: 16,
     color: colors.ink,
+    fontFamily:fonts.regular,
     flex: 1,
     fontSize: 10,
     minHeight: 34,
@@ -78,10 +83,10 @@ const styles = StyleSheet.create({
   },
   searchIcon: {
     color: colors.ink,
+    fontFamily:fonts.regular,
     fontSize: 19,
   },
   messageList: {
-    backgroundColor: '#F5F5F5',
     borderColor: 'transparent',
     borderRadius: 11,
     gap: 12,
@@ -110,13 +115,13 @@ const styles = StyleSheet.create({
   avatarText: {
     color: '#533A00',
     fontSize: 11,
-    fontWeight: '800',
+    fontFamily:fonts.bold,
   },
   name: {
     color: colors.ink,
     flex: 1,
     fontSize: 11,
-    fontWeight: '500',
+    fontFamily:fonts.bold,
   },
   honeycomb: {
     alignContent: 'center',
@@ -139,8 +144,17 @@ const styles = StyleSheet.create({
   },
   empty: {
     color: colors.muted,
+    fontFamily:fonts.regular,
     fontSize: 12,
     padding: spacing.md,
     textAlign: 'center',
   },
+    cardHeader:{
+      alignItems: 'center',
+      flexDirection: 'row',
+      minHeight: 66,
+      padding: 9,
+      position: 'relative',
+      fontFamily: fonts.bold,
+    },
 });

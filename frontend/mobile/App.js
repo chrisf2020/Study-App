@@ -10,9 +10,16 @@ import MessagesScreen from './src/screens/MessagesScreen';
 import ProjectsScreen from './src/screens/ProjectsScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import { colors } from './src/theme';
+import {
+  useFonts,
+  Fredoka_400Regular,
+  Fredoka_500Medium,
+  Fredoka_700Bold,
+} from '@expo-google-fonts/fredoka';
 
 // Route names are shared with AppShell's tabs and select the component shown
 // after login. Settings is reachable from the drawer rather than a bottom tab.
+
 const screens = {
   Home: HomeScreen,
   Messages: MessagesScreen,
@@ -22,30 +29,33 @@ const screens = {
 };
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Fredoka_400Regular,
+    Fredoka_500Medium,
+    Fredoka_700Bold,
+  });
+  
   // Keep the demo's authentication flow and current destination at the app root
   // so the login, account-creation, and signed-in views can switch each other.
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isCreatingAccount, setIsCreatingAccount] = useState(false);
   const [activeScreen, setActiveScreen] = useState('Home');
+  const [action, setAction] = useState(null);
+  if (!fontsLoaded) return null;
   const Screen = screens[activeScreen];
 
-  // Child callbacks update app-level state so each screen can request navigation
-  // without owning the overall flow.
   return (
-    // The full-screen wrapper provides the app background; StatusBar controls
-    // the native status-bar text appearance on supported platforms.
     <View style={styles.app}>
       <StatusBar style="dark" />
-      {/* Signed-in users see the shell; signed-out users see sign-up when requested,
-          otherwise the login form. */}
       {isLoggedIn ? (
         <AppShell
           activeScreen={activeScreen}
           onLogout={() => setIsLoggedIn(false)}
           onNavigate={setActiveScreen}
+          action = {action}
         >
-          {/* The route component is rendered inside the shared shell's scroll area. */}
-          <Screen />
+
+          <Screen setAction={setAction} />
         </AppShell>
       ) : isCreatingAccount ? (
         <AccountCreationScreen

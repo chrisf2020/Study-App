@@ -1,7 +1,7 @@
-import {  StyleSheet, Pressable, Text , TextInput} from 'react-native';
-import { colors, spacing } from '../theme';
+import {  StyleSheet, Pressable, Text , TextInput, View} from 'react-native';
+import { colors, spacing,fonts,shared,radii,fontSizes  } from '../theme';
 import { useState } from 'react';
-
+import Feather from '@expo/vector-icons/Feather';
 export function Field({label, ...props}){
     const [focused, setFocused] = useState(false);
     return(
@@ -43,7 +43,7 @@ export function ActionButton({label,icon,onPress,secondary=false,
     );
 }
 
-export function Pill({label, selected = false, onPress, icon, ...props}){
+export function Pill({label, selected = false, onPress, icon,style, ...props}){
   return(
         <Pressable
             accessibilityRole = "button"
@@ -53,6 +53,7 @@ export function Pill({label, selected = false, onPress, icon, ...props}){
                 styles.pill,
                 selected && styles.pillSelected,
                 pressed && styles.pressed,
+                style,
             ]}
             {...props}
         >
@@ -64,13 +65,19 @@ export function Pill({label, selected = false, onPress, icon, ...props}){
 }
 
 
-
-
-
-
-
-
-
+export function Search({value, onChangeText, placeholder, ...props}){
+  return(<View style={styles.searchBox}>
+    <Feather name="search" size={18} color={colors.muted} />
+    <TextInput
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      placeholderTextColor={colors.muted}
+      style={styles.searchInput}
+      {...props}
+    />
+  </View>)
+}
 
 
 //STYLES
@@ -78,6 +85,7 @@ const styles = StyleSheet.create({
   // Field
     fieldLabel: {
       color: colors.inkMuted,
+      fontFamily: fonts.regular,
       fontSize: 12,
       marginBottom: 3,
       marginLeft: 2,
@@ -85,6 +93,7 @@ const styles = StyleSheet.create({
     input: {
       backgroundColor: colors.background,
       color: colors.inkMuted,
+      fontFamily: fonts.regular,
       fontSize: 14,
       marginBottom: 10,
       minHeight: 40,
@@ -118,7 +127,7 @@ const styles = StyleSheet.create({
     buttonLabel: {
       color: colors.ink,
       fontSize: 14,
-      fontWeight: '700',
+      fontFamily: fonts.bold,
     },
     secondaryLabel: {
       color: colors.ink, // change if the secondary text should differ
@@ -137,9 +146,28 @@ const styles = StyleSheet.create({
     },
     pillLabel: {
       color: colors.ink,
+      fontFamily: fonts.regular,
       fontSize: 13,
     },
     pillLabelSelected: {
-      fontWeight: '700', // or your bold fontFamily
+     fontFamily: fonts.bold,
+    },
+    //SEARCH
+    searchBox: {
+      alignItems: 'center',
+      backgroundColor: colors.surface,
+      borderRadius: radii.md,
+      flexDirection: 'row',
+      gap: spacing.xs,
+      marginBottom: spacing.sm,
+      paddingHorizontal: spacing.sm,
+    },
+    searchInput: {
+      color: colors.ink,
+      flex: 1,
+      fontFamily: fonts.regular,
+      fontSize: fontSizes.body,
+      minHeight: 40,
+      outlineStyle: 'none',
     },
 });

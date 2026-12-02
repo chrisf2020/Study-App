@@ -1,11 +1,10 @@
 import { StyleSheet,Pressable, Text, View } from 'react-native';
 import { Card } from '../components/UI';
-import { ActionButton, Pill  } from '../components/Fields';
-import { colors, spacing } from '../theme';
-import {useState}from 'react';
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import {Pill  } from '../components/Fields';
+import { colors, spacing ,fonts,shared,fontSizes,radii} from '../theme';
+import {useState,useEffect }from 'react';
 
-// Study preference rows shown on the home screen; icons and labels are static data.
+//Static values
 const preferences = [
   { icon: '▦', label: 'Schedule',options:['Morning','AfterNoon', 'Night', "Doesn't Matter"] },
   { icon: '⌖', label: 'Location' ,options:['On Campus','Off Campus', 'Online', "Doesn't Matter"]},
@@ -15,17 +14,25 @@ const preferences = [
   { icon: '✿', label: 'Skills',options:['Code','Art', "Doesn't Matter"] },
 ];
 
-// Main landing screen: summarizes study preferences and offers a placeholder
-// group-search action.
-export default function HomeScreen() {
+
+export default function HomeScreen({setAction}) {
   const [expanded, setExpanded]=useState(null);
   const [selected,setSelected]=useState({});
+  const [finding, setFinding] = useState(false);
+  //effect for when button is clicked
+  useEffect(()=>{
+    setAction({
+      label: 'Find Group',
+      icon: 'edit-2',
+      onPress:()=> setFinding(true),
+    });
+    return () => setAction(null);
+  },[setAction]);
   return (
-    <View style={styles.page}>
-      <Text style={styles.heading}>Your Study Preferences:</Text>
-      {/* A reusable card contains one aligned icon, label, and edit affordance per preference. */}
+    <View style={shared.page}>
+      <Text style={shared.heading}>Your Study Preferences:</Text>
       <Card style={styles.preferences}>
-        {preferences.map((preference) => {
+        {preferences.map((preference) => { // Preference Line
           const isOpen = expanded === preference.label;
           return (
           <View key={preference.label}>
@@ -39,10 +46,9 @@ export default function HomeScreen() {
               <Text style={styles.preferenceLabel}>{preference.label}</Text>
               <Text style={styles.editLabel}>View/Edit</Text>
               <Text style={styles.chevron}>›</Text>
-
             </Pressable>
             {isOpen && (
-              <View style = {styles.pillRow}>
+              <View style = {shared.pillRow}>
                 {preference.options.map((option)=>(
                   <Pill
                     key = {option}
@@ -58,27 +64,16 @@ export default function HomeScreen() {
           </View>
         );})}
       </Card>
-      <ActionButton label="Find a Group" onPress={() => {}} style={styles.findButton} icon = {<FontAwesome5 name="search" size={18} color="black" />} />
     </View>
   );
 }
 
 // Page and row styles keep the preference list compact
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-  },
-  heading: {
-    color: colors.ink,
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: spacing.md,
-    marginTop: spacing.sm,
-  },
   preferences: {
-    backgroundColor: '#FFFDF7',
+    backgroundColor: colors.background,
     borderColor: 'transparent',
-    borderRadius: 12,
+    borderRadius: radii.md,
     paddingHorizontal: spacing.sm,
     paddingVertical: 5,
   },
@@ -88,42 +83,28 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   preferenceIcon: {
-    color: '#4C473D',
-    fontSize: 14,
+    color: colors.muted,
+    fontSize: fontSizes.body,
     textAlign: 'center',
     width: 30,
   },
   preferenceLabel: {
     color: colors.ink,
     flex: 1,
-    fontSize: 12,
+    fontSize: fontSizes.small,
+    fontFamily: fonts.regular,
   },
   editLabel: {
-    color: '#504B43',
-    fontSize: 9,
+    color: colors.inkMuted,
+    fontSize: fontSizes.caption,
+    fontFamily: fonts.regular,
   },
   chevron: {
-    color: '#504B43',
-    fontSize: 16,
+    color: colors.inkMuted,
+    fontSize: fontSizes.heading,
     marginLeft: 8,
   },
-  findButton: {
-    alignSelf: 'center',
-    borderRadius: 10,
-    fontSize: 15,
-    marginTop: 26,
-    minWidth: 195,
-    paddingVertical: 16,
+  chevronOpen: {
+    transform: [{ rotate: '90deg' }],
   },
-
-  pillRow: {
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-  gap: 8,
-  paddingBottom: spacing.md,
-  paddingHorizontal: spacing.md,
-},
-chevronOpen: {
-  transform: [{ rotate: '90deg' }],
-},
 });

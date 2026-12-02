@@ -1,15 +1,25 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState,useEffect  } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '../components/UI';
-import { ActionButton  } from '../components/Fields';
-import { colors, spacing } from '../theme';
+import { ActionButton,Pill,Search  } from '../components/Fields';
+import { colors, spacing,shared,radii,fonts,fontSizes } from '../theme';
 import Feather from '@expo/vector-icons/Feather';
+
 
 // Static example projects used to demonstrate the card layout.
 const projects = [
-  { title: 'Interview Project', subtitle: 'Looking for Student Workers', description:'',avatar:'IP' },
-  { title: 'Short Film', subtitle: 'Actors Needed!', description:'',avatar:'SH' },
-  { title: 'Photography Shoot', subtitle: 'Looking for Models', description:'',avatar:'PS' },
-  { title: 'Coding Project', subtitle: 'Needs Survey Respondents', description:'',avatar:'CP' },
+  { title: 'Interview Project', subtitle: 'Looking for Volunters', 
+    description:'Hosting Interview Workshop need volunteers to interview other students',
+    avatar:'IP', pills: [], id:'1' },
+  { title: 'Short Film', subtitle: 'Actors Needed!', 
+    description:'Need actors for class project, expected to take 2 weeks',
+    avatar:'SH', pills: ['In Person','Weekly'], id:'2'  },
+  { title: 'Photography Shoot', subtitle: 'Looking for Models', 
+    description:'',
+    avatar:'PS', pills: ['In Person', '30 min'], id:'3'  },
+  { title: 'Coding Project', subtitle: 'Needs Survey Respondents', 
+    description:'Need student responses to google form for capstone project',
+    avatar:'CP', pills: ['Quick','Online'], id:'4'  },
 ];
 
 // Decorative, non-interactive hexagon pattern positioned within a project card.
@@ -24,67 +34,96 @@ function Honeycomb() {
 }
 
 // Project list and a placeholder action for creating a project.
-export default function ProjectsScreen() {
+export default function ProjectsScreen({setAction}) {
+  const [query, setQuery] = useState('');
+  const [create, setCreate] = useState(false);
+  useEffect(()=>{
+    setAction({
+      label: 'Create',
+      icon: 'plus-circle',
+      onPress:()=> setCreate(true),
+    });
+    return () => setAction(null);
+  },[setAction]); 
+  
+  const [expandedId, setExpandedId] = useState(null);
+  const toggleProject = (id) => {
+    setExpandedId((current) => (current === id ? null : id));
+  };
   return (
-    <View style={styles.page}>
-      {/* Each card pairs an initials badge and project copy with decoration. */}
-      
+    <View style={shared.page}>
+      <Search value = {query} onChangeText={setQuery} placeholder = "Search projects"/>
       <View style={styles.projectList}>
         {projects.map((project) => (
-          <Card key={project.title} style={styles.projectCard}>
-            <View style={styles.projectAvatar}>
-              <Text style={styles.avatarText}>{project.avatar}</Text>
+          <Pressable
+            key = {project.id}
+            onPress={()=>toggleProject(project.id)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: expandedId === project.id }}
+          >
+          <Card style={styles.projectCard}>
+            <View style = {styles.cardHeader}>
+              <View style={styles.projectAvatar}>
+                <Text style={styles.avatarText}>{project.avatar}</Text>
+              </View>
+              <View style={styles.projectCopy}>
+                <Text style={styles.projectTitle}>{project.title}</Text>
+                <Text style={styles.projectSubtitle}>{project.subtitle}</Text>
+              </View>
+              <Honeycomb />
             </View>
-            <View style={styles.projectCopy}>
-              <Text style={styles.projectTitle}>{project.title}</Text>
-              <Text style={styles.projectSubtitle}>{project.subtitle}</Text>
-            </View>
-            <Honeycomb />
+            {expandedId === project.id &&(
+              <View style = {styles.details}>
+                {!!project.description && (
+                  <Text style={styles.description}>{project.description}</Text>
+                )}
+                <View style = {styles.footer}>
+                  <View style = {styles.pillRow}>
+                    {project.pills.map((pill) => (
+                      <Pill
+                        key = {pill}
+                        label = {pill}
+                        style = {{backgroundColor: colors.background}}
+                        />
+                    ))}
+                  </View>
+                  <ActionButton
+                    label="Respond"
+                    icon={<Feather name="send" size={16} color="black" />}
+                    onPress={() => {}}
+                    style={[shared.button,{borderRadius:radii.sm,marginBottom:0,paddingVertical:10}]}
+                  />
+                </View>       
+              </View>
+            )}
+
           </Card>
+          </Pressable>
         ))}
       </View>
-
-
-
-      {/* Project creation is not connected to a form or backend yet. */}
-      <ActionButton label= "Create a Project" icon = {<Feather name="plus-circle" size={18} color="black" />} onPress={() => {}} style={styles.createButton} />
     </View>
   );
 }
 
-// TODO:
-//  DROP DOWN FOR PROJECTS
-//  FIX CREATE PROJECT BUTTON
-//  INQUIRY INTO PROJECT ETC..
-
-
-
-
-
-
-
-
-
-// Cards use a warm yellow surface and clip the positioned honeycomb panel at
-// their right edge; the create action is centered beneath the list.
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-  },
   projectList: {
     gap: 12,
     marginTop: spacing.sm,
   },
   projectCard: {
-    alignItems: 'center',
-    backgroundColor: '#FFE7A0',
-    borderColor: '#E8D282',
+    backgroundColor: colors.primaryLight,
+    borderColor: colors.border,
     borderRadius: 9,
+    overflow: 'hidden',
+    padding: 0,
+  },
+  cardHeader:{
+    alignItems: 'center',
     flexDirection: 'row',
     minHeight: 66,
-    overflow: 'hidden',
     padding: 9,
     position: 'relative',
+    fontFamily: fonts.bold,
   },
   projectAvatar: {
     alignItems: 'center',
@@ -97,27 +136,29 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   avatarText: {
-    color: '#533A00',
+    color: colors.onPrimary,
     fontSize: 12,
     fontWeight: '800',
+    fontFamily: fonts.bold,
   },
   projectCopy: {
     flex: 1,
     zIndex: 1,
   },
-  projectTitle: {
+  projectTitle: { //shared.heading
     color: colors.ink,
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   projectSubtitle: {
-    color: '#574B31',
+    color: colors.inkMuted,
     fontSize: 9,
     marginTop: 3,
+    
   },
   honeycomb: {
     alignContent: 'center',
-    backgroundColor: '#F5AF00',
+    backgroundColor: colors.primary,
     bottom: 0,
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -137,12 +178,36 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     width: 25,
   },
-  createButton: {
+  createButton: { //shared.button
     alignSelf: 'center',
     borderRadius: 10,
     fontSize: 14,
     marginTop: 21,
     minWidth: 195,
     paddingVertical: 15,
+  },
+  details: {
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.md,
+    paddingTop: spacing.xs,
+  },
+  description: {
+    color: colors.inkMuted,
+    fontFamily: fonts.regular,
+    fontSize: fontSizes.body,
+    lineHeight: 20,
+  },
+  footer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: spacing.sm,
+    justifyContent: 'space-between',
+  },
+  pillRow: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
   },
 });
